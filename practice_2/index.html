@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرم ثبت‌نام دانشجو</title>
+</head>
+<body>
+    <h1>فرم ثبت‌نام دانشجو</h1>
+    <p>لطفاً اطلاعات زیر را وارد کنید. تکمیل موارد مشخص‌شده با * الزامی است.</p>
+
+    <!-- برای ذخیره اطلاعات و دریافت عکس، به یک برنامه سمت سرور نیاز است. -->
+    <form method="post" enctype="multipart/form-data">
+        <fieldset>
+            <legend>اطلاعات فردی</legend>
+
+            <p>
+                <label for="first-name">نام *</label><br>
+                <input type="text" id="first-name" name="first_name" autocomplete="given-name" required>
+            </p>
+
+            <p>
+                <label for="last-name">نام خانوادگی *</label><br>
+                <input type="text" id="last-name" name="last_name" autocomplete="family-name" required>
+            </p>
+
+            <p>
+                <label for="birth-date">تاریخ تولد (میلادی) *</label><br>
+                <input type="date" id="birth-date" name="birth_date" autocomplete="bday" required>
+            </p>
+
+            <fieldset>
+                <legend>جنسیت *</legend>
+                <input type="radio" id="gender-female" name="gender" value="female" required>
+                <label for="gender-female">زن</label>
+
+                <input type="radio" id="gender-male" name="gender" value="male" required>
+                <label for="gender-male">مرد</label>
+            </fieldset>
+
+            <p>
+                <label for="photo">بارگذاری عکس</label><br>
+                <input type="file" id="photo" name="photo" accept="image/*">
+            </p>
+        </fieldset>
+
+        <fieldset>
+            <legend>اطلاعات تحصیلی و حساب کاربری</legend>
+
+            <p>
+                <label for="student-id">شماره دانشجویی *</label><br>
+                <input type="text" id="student-id" name="student_id" inputmode="numeric" pattern="[0-9]+" dir="ltr" title="شماره دانشجویی را با ارقام انگلیسی وارد کنید." required>
+            </p>
+
+            <p>
+                <label for="email">ایمیل *</label><br>
+                <input type="email" id="email" name="email" autocomplete="email" dir="ltr" required>
+            </p>
+
+            <p>
+                <label for="password">رمز عبور (حداقل ۸ کاراکتر) *</label><br>
+                <input type="password" id="password" name="password" minlength="8" autocomplete="new-password" dir="ltr" required>
+            </p>
+
+            <p>
+                <label for="major">رشته تحصیلی *</label><br>
+                <select id="major" name="major" required>
+                    <option value="" selected disabled>رشته خود را انتخاب کنید</option>
+                    <option value="computer-engineering">مهندسی کامپیوتر</option>
+                    <option value="electrical-engineering">مهندسی برق</option>
+                    <option value="mechanical-engineering">مهندسی مکانیک</option>
+                    <option value="civil-engineering">مهندسی عمران</option>
+                    <option value="mathematics">ریاضی</option>
+                    <option value="management">مدیریت</option>
+                </select>
+            </p>
+        </fieldset>
+
+        <fieldset>
+            <legend>مهارت‌ها</legend>
+            <p>می‌توانید چند مهارت را انتخاب کنید.</p>
+
+            <p>
+                <input type="checkbox" id="skill-html" name="skills" value="html">
+                <label for="skill-html">HTML</label>
+            </p>
+            <p>
+                <input type="checkbox" id="skill-programming" name="skills" value="programming">
+                <label for="skill-programming">برنامه‌نویسی</label>
+            </p>
+            <p>
+                <input type="checkbox" id="skill-english" name="skills" value="english">
+                <label for="skill-english">زبان انگلیسی</label>
+            </p>
+            <p>
+                <input type="checkbox" id="skill-teamwork" name="skills" value="teamwork">
+                <label for="skill-teamwork">کار گروهی</label>
+            </p>
+        </fieldset>
+
+        <fieldset>
+            <legend>اطلاعات تکمیلی</legend>
+            <p>
+                <label for="additional-info">توضیحات تکمیلی</label><br>
+                <textarea id="additional-info" name="additional_info" rows="5" cols="40" placeholder="در صورت تمایل، توضیحات خود را بنویسید."></textarea>
+            </p>
+        </fieldset>
+
+        <p>
+            <button type="submit">ثبت‌نام</button>
+            <button type="reset">پاک کردن فرم</button>
+        </p>
+    </form>
+</body>
+</html>
